@@ -1,0 +1,4 @@
+# Local demo passwords. Copy this file to auth/.dev.vars.
+ALICE_PASSWORD=acme-demo
+GUS_PASSWORD=globex-demo
+SESSION_SECRET=local-featureboard-session-secret-32b

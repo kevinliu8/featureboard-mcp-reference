@@ -1,0 +1,21 @@
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "featureboard-auth",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-13",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"dev": {
+		"port": 8789,
+		"inspector_port": 9230
+	},
+	"vars": {
+		"ISSUER": "http://localhost:8789",
+		"MCP_SERVER_URL": "http://localhost:8788/mcp"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "OAUTH_KV",
+			"id": "b7e1c0a0a1b24c0d9e8f123456789abc"
+		}
+	]
+}

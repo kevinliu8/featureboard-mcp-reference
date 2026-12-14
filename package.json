@@ -1,0 +1,39 @@
+{
+	"name": "featureboard-mcp",
+	"version": "0.1.0",
+	"private": true,
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"db:migrate": "wrangler d1 migrations apply featureboard --local",
+		"db:seed": "node scripts/seed.mjs",
+		"dev": "node scripts/dev.mjs",
+		"format": "oxfmt --write .",
+		"lint:fix": "oxlint --fix",
+		"start": "node scripts/dev.mjs",
+		"cf-typegen": "wrangler types",
+		"type-check": "tsc --noEmit",
+		"test": "vitest run && tsx evals/run.ts --dry",
+		"eval": "tsx evals/run.ts",
+		"test:eval-harness": "vitest run --config evals/vitest.config.mts"
+	},
+	"dependencies": {
+		"@cloudflare/workers-oauth-provider": "^1.2.4",
+		"@modelcontextprotocol/server": "2.3.1",
+		"agents": "^0.29.0",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@modelcontextprotocol/client": "^2.3.1",
+		"@types/node": "^26.6.6",
+		"oxfmt": "^0.56.0",
+		"oxlint": "^1.71.0",
+		"tsx": "^4.23.15",
+		"typescript": "6.0.3",
+		"vitest": "^5.1.0",
+		"wrangler": "^4.162.0"
+	},
+	"license": "MIT",
+	"description": "Runnable MCP reference for org-scoped OAuth, audited writes, and two-step confirmation over sandbox data."
+}
