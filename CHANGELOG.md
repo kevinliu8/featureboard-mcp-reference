@@ -4,7 +4,9 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
-Planned as 0.1.0, the first tagged release: a stranger can clone the repo, follow the README, and drive the credit flow end to end.
+## [0.1.0] - 2026-12-14
+
+First tagged release: a stranger can clone the repo, follow the README, and drive the credit flow end to end.
 
 ### Added
 
@@ -18,3 +20,6 @@ Planned as 0.1.0, the first tagged release: a stranger can clone the repo, follo
 - CI on every push and pull request, and weekly: type-check, lint, tests and dry evals on Node 22 and 24, plus the README quickstart from a clean checkout with the client example run against it.
 - Dependabot for npm packages and GitHub Actions, weekly.
 - This changelog.
+
+[Unreleased]: https://github.com/kevinliu8/featureboard-mcp-reference/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/kevinliu8/featureboard-mcp-reference/releases/tag/v0.1.0
