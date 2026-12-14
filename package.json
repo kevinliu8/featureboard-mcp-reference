@@ -16,7 +16,8 @@
 		"type-check": "tsc --noEmit",
 		"test": "vitest run && tsx evals/run.ts --dry",
 		"eval": "tsx evals/run.ts",
-		"test:eval-harness": "vitest run --config evals/vitest.config.mts"
+		"test:eval-harness": "vitest run --config evals/vitest.config.mts",
+		"example:credit": "tsx examples/credit-flow.ts"
 	},
 	"dependencies": {
 		"@cloudflare/workers-oauth-provider": "^1.2.4",

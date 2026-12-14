@@ -1,5 +1,7 @@
 # Featureboard MCP
 
+[![CI](https://github.com/kevinliu8/featureboard-mcp-reference/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinliu8/featureboard-mcp-reference/actions/workflows/ci.yml)
+
 This repo was imported from a private repo as a single clean snapshot, so earlier commit history is not included.
 
 An AI client can triage feature requests, draft a status update, and issue an account credit, but only for the company the user signed in as. A credit does not post until a person confirms it. Each authenticated tool call is written to an audit log that user can open.
@@ -39,6 +41,16 @@ Open the `Please navigate to:` URL. Sign in as `alice@acme.test` / `acme-demo` (
 | `apply_account_credit` | Previews a credit, then commits it on a second call with a matching confirmation token. |
 
 Alice cannot see Globex, and Gus cannot see Acme. A token with only `mcp:read` can list and fetch. It cannot draft or credit.
+
+### Try the credit flow from code
+
+With `npm run dev` still running, open a second terminal:
+
+```sh
+npm run example:credit
+```
+
+[`examples/credit-flow.ts`](examples/credit-flow.ts) signs in as Alice, previews a $25 credit, waits for you to type `yes`, posts it, and prints the matching rows from the audit log. CI runs the same script with `--yes` against a fresh checkout.
 
 ## Architecture and guardrails
 
