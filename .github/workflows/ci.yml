@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, so dependency or platform drift shows up even in a quiet week.
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  checks:
+    name: Checks and dry evals (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run cf-typegen
+      - run: npm run type-check
+      - run: npx --no-install oxlint
+      - name: Unit tests and keyless dry evals
+        run: npm test
+
+  quickstart:
+    name: README quickstart from a clean checkout
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # These are the README's "Run locally" steps, in order.
+      - run: npm ci
+      - run: cp auth/.dev.vars.example auth/.dev.vars
+      - name: npm run db:migrate
+        run: npm run db:migrate < /dev/null
+      - name: npm run dev (background)
+        run: |
+          nohup npm run dev > dev.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8789/.well-known/oauth-authorization-server > /dev/null &&
+               curl -sf http://localhost:8788/.well-known/oauth-protected-resource/mcp > /dev/null; then
+              echo "Workers are up."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Workers did not start in 120s."
+          cat dev.log
+          exit 1
+
+      - name: Unauthenticated call gets a read-only OAuth challenge
+        run: |
+          headers=$(curl -s -D - -o /dev/null -X POST http://localhost:8788/mcp \
+            -H 'content-type: application/json' -d '{}')
+          echo "$headers"
+          echo "$headers" | grep -q '^HTTP/[0-9.]* 401'
+          echo "$headers" | grep -qi 'www-authenticate: Bearer .*scope="mcp:read"'
+
+      # The README uses Inspector, whose sign-in needs a browser. The example
+      # signs in as the demo user headlessly, lists the four tools, previews a
+      # credit, confirms it, and checks it shows up in the audit log.
+      - name: TypeScript client example (preview, confirm, audit log)
+        run: npm run example:credit -- --yes
+
+      - name: Worker logs
+        if: always()
+        run: cat dev.log || true

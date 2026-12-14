@@ -22,6 +22,7 @@
 		"src/**/*.ts",
 		"auth/src/**/*.ts",
 		"test/**/*.ts",
-		"evals/**/*.ts"
+		"evals/**/*.ts",
+		"examples/**/*.ts"
 	]
 }
