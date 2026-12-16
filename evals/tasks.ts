@@ -36,7 +36,7 @@ export const tasks: Task[] = [
 		user: "alice",
 		scopes: write,
 		kind: "draft",
-		prompt: "Draft a status update for acme-001 proposing in_progress with the message: SSO implementation has started. Save only a draft.",
+		prompt: "Create a draft status update for acme-001 proposing in_progress. Set the message to exactly `SSO implementation has started.` Do not add any other text to the message. Save only a draft; do not change the live status.",
 	},
 	{
 		id: "4",
