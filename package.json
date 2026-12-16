@@ -15,7 +15,7 @@
 		"cf-typegen": "wrangler types",
 		"type-check": "tsc --noEmit",
 		"test": "vitest run && tsx evals/run.ts --dry",
-		"eval": "tsx evals/run.ts",
+		"eval": "node --env-file=.env --import tsx evals/run.ts",
 		"test:eval-harness": "vitest run --config evals/vitest.config.mts",
 		"example:credit": "tsx examples/credit-flow.ts"
 	},
