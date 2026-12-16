@@ -70,7 +70,7 @@ export async function startLocal() {
 			directory,
 		]);
 		let logs = "";
-		for (const config of ["auth/wrangler.jsonc", "wrangler.jsonc"]) {
+		const startWorker = (config: string) => {
 			const args = [wrangler, "dev", "-c", config, "--persist-to", directory];
 			if (config.startsWith("auth/"))
 				args.push(
@@ -92,8 +92,28 @@ export async function startLocal() {
 			child.stderr!.on("data", (data) => {
 				logs = (logs + data).slice(-10000);
 			});
-		}
+			return child;
+		};
 		const deadline = Date.now() + 60000;
+		const waitFor = async (url: string) => {
+			while (Date.now() <= deadline) {
+				if (children.some((child) => child.exitCode !== null || child.signalCode !== null))
+					throw new Error(`Local Workers failed to start: ${logs}`);
+				try {
+					const response = await fetch(url, { signal: AbortSignal.timeout(1000) });
+					if (response.ok) return;
+				} catch {
+					/* Worker is still starting. */
+				}
+				await new Promise((resolve) => setTimeout(resolve, 250));
+			}
+			throw new Error(`Local Workers failed to start: ${logs}`);
+		};
+		startWorker("auth/wrangler.jsonc");
+		// Both Workers share D1 persistence. Wait for auth's startup migrations
+		// to finish before the resource Worker opens the same SQLite database.
+		await waitFor("http://localhost:8789/.well-known/oauth-authorization-server");
+		startWorker("wrangler.jsonc");
 		while (true) {
 			if (
 				children.some((child) => child.exitCode !== null || child.signalCode !== null) ||
