@@ -8,6 +8,8 @@ An AI client can triage feature requests, draft a status update, and issue an ac
 
 Featureboard is a fake B2B product with sandbox data and demo sign-in. This repo is the reference build for a two-week connector sprint: four tools, OAuth, scoped permissions, confirmation before a credit posts, an audit log, and evals. On a real engagement the API already belongs to the business, and the sprint ends with a deploy and a runbook. Neither is in this repo. A shop owner would not run these Workers. They would keep using their own software, with an assistant wired to it the same way.
 
+**Building your own connector?** [Copy a read-only MCP tool for your API](examples/byo-api/README.md). Run the ticket example locally, then replace the identity and data lookup with your own.
+
 ## Run locally
 
 Node.js 22 or newer. `@modelcontextprotocol/inspector@2.15.0` warns unless Node is 22.23.4+, 24.22.1+, or 26.12.1+. The warning is safe to ignore. These steps still run.
