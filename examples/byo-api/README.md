@@ -20,6 +20,6 @@ registerTicketTool(server, {
 });
 ```
 
-`auth` and `tickets` stand for your implementations. Resolve the reader for each call from verified request context, not tool arguments. Apply your source system's organization and user permissions in the lookup, validate its data, and map it to `{ orgId, id, title, status }`. Return `null` for missing or inaccessible records; throw for outages. Only id, title, and status leave the adapter on a hit.
+`auth` and `tickets` stand for your implementations. Resolve the reader for each call from verified request context, not tool arguments. Apply your source system's organization and user permissions in the lookup, validate its data, and map it to `{ orgId, id, title, status }`. Return `null` for missing or inaccessible records; throw for outages. The adapter returns orgId as well; the tool checks the returned orgId and id against the verified reader and requested record, then exposes only id, title, and status to the MCP client on a hit. User-level access remains the adapter's responsibility.
 
 In Featureboard, [the resource Worker](../../src/index.ts) enforces read scope before invoking tools; [requireActor](../../src/actor.ts) resolves identity from that context. This module doesn't set up OAuth, transport, or audit storage. Use synthetic data until your host and adapter enforce and test those boundaries. The default Featureboard server still exposes its original four tools.

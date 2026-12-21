@@ -51,3 +51,47 @@ it("discovers and calls the copied tool with each reader's own permissions", asy
 		await server.close();
 	}
 });
+
+it("rejects mismatched adapter records and model-supplied organization IDs", async () => {
+	const server = new McpServer({ name: "support", version: "1.0.0" });
+	const client = new Client({ name: "support-test", version: "1.0.0" });
+	let lookupCount = 0;
+	registerTicketTool(server, {
+		requireReader: () => ({ userId: "alice", orgId: "acme" }),
+		async findTicket(_reader, id) {
+			lookupCount++;
+			// Synthetic faulty adapters: one ignores the org filter, the other the ID.
+			return {
+				orgId: id === "wrong-org" ? "globex" : "acme",
+				id: id === "wrong-id" ? "different-ticket" : id,
+				title: "Synthetic ticket",
+				status: "open",
+			};
+		},
+	});
+	const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+	try {
+		await server.connect(serverSide);
+		await client.connect(clientSide);
+		const get = (id: string) => client.callTool({ name: "get_ticket", arguments: { id } });
+		for (const id of ["wrong-org", "wrong-id"]) {
+			const result = await get(id);
+			expect(result.structuredContent).toEqual({ found: false });
+			expect(result.content).toEqual([{ type: "text", text: JSON.stringify({ found: false }) }]);
+		}
+		expect(lookupCount).toBe(2);
+		const rejected = await client.callTool({
+			name: "get_ticket",
+			arguments: { id: "T-1", orgId: "globex" },
+		});
+		expect(rejected.isError).toBe(true);
+		expect(lookupCount).toBe(2);
+		expect((await get("T-1")).structuredContent).toEqual({
+			found: true,
+			ticket: { id: "T-1", title: "Synthetic ticket", status: "open" },
+		});
+	} finally {
+		await client.close();
+		await server.close();
+	}
+});
