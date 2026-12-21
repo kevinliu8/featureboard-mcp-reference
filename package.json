@@ -20,20 +20,20 @@
 		"example:credit": "tsx examples/credit-flow.ts"
 	},
 	"dependencies": {
-		"@cloudflare/workers-oauth-provider": "^1.2.4",
-		"@modelcontextprotocol/server": "2.3.1",
-		"agents": "^0.29.0",
+		"@cloudflare/workers-oauth-provider": "^1.4.2",
+		"@modelcontextprotocol/server": "2.4.0",
+		"agents": "^0.36.0",
 		"zod": "^4.4.3"
 	},
 	"devDependencies": {
 		"@modelcontextprotocol/client": "^2.3.1",
-		"@types/node": "^26.6.6",
-		"oxfmt": "^0.56.0",
-		"oxlint": "^1.71.0",
-		"tsx": "^4.23.15",
+		"@types/node": "^26.6.12",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
+		"tsx": "^4.23.16",
 		"typescript": "7.0.2",
-		"vitest": "^5.1.0",
-		"wrangler": "^4.162.0"
+		"vitest": "^5.1.2",
+		"wrangler": "^4.173.1"
 	},
 	"license": "MIT",
 	"description": "Runnable MCP reference for org-scoped OAuth, audited writes, and two-step confirmation over sandbox data."
