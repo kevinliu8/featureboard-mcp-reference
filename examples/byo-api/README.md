@@ -11,15 +11,13 @@ npx --no-install vitest run test/byo-api.test.ts
 
 The [runnable example](../../test/byo-api.test.ts) connects an MCP client and server in memory. Acme and Globex each have a ticket named T-1; each reader gets their own. No Cloudflare account, model key, database, or running Worker is needed.
 
-**Try a real API.** The public GitHub example uses the same tool and adapter contract, with an unauthenticated GET against GitHub's public issues endpoint (which also returns pull requests). It requires internet access, but no GitHub token, paid service, database, or model key.
+**A real API behind the same tool.** [github-source.ts](github-source.ts) is an adapter for GitHub's public issues endpoint (which also returns pull requests). It plugs into the same `get_ticket` tool and needs no token. Its tests run offline:
 
 ```sh
-npm run example:github -- 12
-# Optional: choose a different public repository at launch, not in tool arguments.
-npm run example:github -- 12 kevinliu8/featureboard-mcp-reference
+npx --no-install vitest run test/byo-github.test.ts
 ```
 
-The default looks up this repository's PR #12 and returns its number, title and state. A missing or inaccessible ticket returns `found: false`; a rate limit, invalid upstream response or network failure reports a service error. The host fixes the repository before the client connects; only a positive ticket number is accepted, redirects are rejected, and data is validated before returning it. See [the adapter](github-source.ts), [the runnable client](github-demo.ts) and [its offline tests](../../test/byo-github.test.ts). This local demo reads public data only; its fixed reader is **not** proof of authentication, private-repository access or tenant isolation. For a private API, follow the verified identity and permissions guidance below.
+The host fixes the repository; the client can only supply a positive ticket number. Redirects are rejected and the response is validated before anything is returned. A missing or inaccessible ticket returns `found: false`; a rate limit, invalid response or network failure reports a service error. The adapter reads public data only, and its fixed reader is **not** proof of authentication, private-repository access or tenant isolation. For a private API, follow the identity and permissions guidance below.
 
 **Use it in your server.** Copy [register-ticket-tool.ts](register-ticket-tool.ts) into your TypeScript MCP server (SDK v2, Zod v4). Supply two functions from your application:
 
