@@ -11,6 +11,14 @@ npx --no-install vitest run test/byo-api.test.ts
 
 The [runnable example](../../test/byo-api.test.ts) connects an MCP client and server in memory. Acme and Globex each have a ticket named T-1; each reader gets their own. No Cloudflare account, model key, database, or running Worker is needed.
 
+**A real API behind the same tool.** [github-source.ts](github-source.ts) is an adapter for GitHub's public issues endpoint (which also returns pull requests). It plugs into the same `get_ticket` tool and needs no token. Its tests run offline:
+
+```sh
+npx --no-install vitest run test/byo-github.test.ts
+```
+
+The host fixes the repository; the client can only supply a positive ticket number. Redirects are rejected and the response is validated before anything is returned. A missing or inaccessible ticket returns `found: false`; a rate limit, invalid response or network failure reports a service error. The adapter reads public data only, and its fixed reader is **not** proof of authentication, private-repository access or tenant isolation. For a private API, follow the identity and permissions guidance below.
+
 **Use it in your server.** Copy [register-ticket-tool.ts](register-ticket-tool.ts) into your TypeScript MCP server (SDK v2, Zod v4). Supply two functions from your application:
 
 ```ts
