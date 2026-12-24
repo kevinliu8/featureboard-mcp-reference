@@ -4,6 +4,21 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Added
+
+- Bring-your-own-API starter in `examples/byo-api`: a read-only `get_ticket` tool to copy into your own MCP server, with in-memory tests for scoped reads and mismatched adapter results.
+- `.env.example` for the model eval settings. `EVAL_RUNS` now accepts any positive integer.
+
+### Changed
+
+- `npm run eval` loads its settings from `.env`.
+- TypeScript 7, plus routine dependency updates.
+
+### Fixed
+
+- The dry evals start the auth Worker before the resource Worker, so the two no longer race on the shared local database.
+- The draft-update eval prompt states the exact message to save.
+
 ## [0.1.0] - 2026-12-14
 
 First tagged release: a stranger can clone the repo, follow the README, and drive the credit flow end to end.
