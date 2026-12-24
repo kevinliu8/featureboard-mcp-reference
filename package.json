@@ -17,7 +17,8 @@
 		"test": "vitest run && tsx evals/run.ts --dry",
 		"eval": "node --env-file=.env --import tsx evals/run.ts",
 		"test:eval-harness": "vitest run --config evals/vitest.config.mts",
-		"example:credit": "tsx examples/credit-flow.ts"
+		"example:credit": "tsx examples/credit-flow.ts",
+		"example:github": "tsx examples/byo-api/github-demo.ts"
 	},
 	"dependencies": {
 		"@cloudflare/workers-oauth-provider": "^1.4.2",

@@ -38,6 +38,11 @@ jobs:
       - run: npm run cf-typegen
       - run: npm run type-check
       - run: npx --no-install oxlint
+      # Zero is rejected before any API request; CI never relies on GitHub's public API.
+      - name: Public GitHub example CLI smoke (offline)
+        run: |
+          result="$(npm run --silent example:github -- 0)"
+          node -e 'const r = JSON.parse(process.argv[1]); if (r.found !== false) process.exit(1)' "$result"
       - name: Unit tests and keyless dry evals
         run: npm test
 
