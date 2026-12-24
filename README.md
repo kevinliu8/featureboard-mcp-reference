@@ -76,7 +76,7 @@ npm test
 
 `npm test` runs the unit tests, then a keyless dry run of all ten eval paths against the local Workers. It does not call a model and does not produce a model score.
 
-`npm run eval` runs the same ten tasks against a real model and needs `OPENAI_API_KEY`. Its report, `evals/results.md`, is gitignored because it can contain prompts, so no model scores are published here. Notes and the keyless checks are in the [eval README](evals/README.md).
+`npm run eval` runs the same ten tasks against a real model. It reads `.env`, so copy `.env.example` to `.env` and add your `OPENAI_API_KEY` first. Its report, `evals/results.md`, is gitignored because it can contain prompts, so no model scores are published here. Notes and the keyless checks are in the [eval README](evals/README.md).
 
 ## License
 
