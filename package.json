@@ -28,12 +28,12 @@
 	"devDependencies": {
 		"@modelcontextprotocol/client": "^2.6.0",
 		"@types/node": "^26.6.12",
-		"oxfmt": "^0.83.0",
-		"oxlint": "^1.98.0",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
 		"tsx": "^4.23.16",
 		"typescript": "7.1.2",
 		"vitest": "^5.1.2",
-		"wrangler": "^4.176.0"
+		"wrangler": "^4.177.0"
 	},
 	"license": "MIT",
 	"description": "Runnable MCP reference for org-scoped OAuth, audited writes, and two-step confirmation over sandbox data."
